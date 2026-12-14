@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#LaPapaNosUne · Presentación ejecutiva · Rokys</title>
+<style>
+  :root{
+    --brasa:#B3261E; --brasa-osc:#7A1712; --dorado:#E9A23B; --papa:#F4E3B5;
+    --crema:#FBF6EA; --tierra:#4A3426; --texto:#2B211A; --gris:#7A6E64; --linea:#E6DCC8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1d1714;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto)}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:var(--crema);padding:64px 80px 56px;display:none;flex-direction:column;overflow:hidden}
+  .slide.active{display:flex}
+  .kicker{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa);font-weight:700;margin-bottom:14px}
+  h1{font-size:56px;line-height:1.05;font-weight:800;color:var(--tierra)}
+  h2{font-size:38px;line-height:1.12;font-weight:800;color:var(--tierra);margin-bottom:28px;max-width:1080px}
+  h3{font-size:20px;font-weight:700;color:var(--tierra);margin-bottom:8px}
+  p,li{font-size:19px;line-height:1.45}
+  .muted{color:var(--gris)}
+  .foot{position:absolute;left:80px;right:80px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:var(--gris)}
+  .grid{display:grid;gap:24px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px 24px}
+  .card.accent{border-top:5px solid var(--brasa)}
+  .big{font-size:52px;font-weight:800;color:var(--brasa);line-height:1}
+  .big small{font-size:22px;font-weight:700}
+  .lbl{font-size:16px;color:var(--tierra);margin-top:8px;line-height:1.35}
+  .src{font-size:12px;color:var(--gris);margin-top:auto;padding-top:14px}
+  ul.clean{list-style:none}
+  ul.clean li{padding-left:26px;position:relative;margin-bottom:12px}
+  ul.clean li:before{content:"";position:absolute;left:0;top:10px;width:12px;height:12px;border-radius:3px;background:var(--dorado)}
+  table{width:100%;border-collapse:collapse;font-size:17px}
+  th{text-align:left;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);border-bottom:2px solid var(--tierra);padding:8px 10px}
+  td{padding:11px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+  td:first-child{font-weight:700;color:var(--tierra);white-space:nowrap}
+  /* portada */
+  .cover{background:radial-gradient(circle at 85% 20%,#d2462f 0,var(--brasa) 35%,var(--brasa-osc) 100%);color:#fff;justify-content:center}
+  .cover h1{color:#fff;font-size:92px;letter-spacing:-.01em}
+  .cover .kicker{color:var(--papa)}
+  .cover p{font-size:26px;max-width:820px;color:#fbe9d2;margin-top:18px}
+  .cover .meta{position:absolute;left:80px;bottom:30px;font-size:15px;color:#f5d3b8}
+  .brick-wall{position:absolute;right:70px;bottom:60px;display:grid;grid-template-columns:repeat(5,64px);gap:8px;opacity:.95}
+  .brick-wall span{height:30px;border-radius:4px;background:rgba(255,255,255,.12)}
+  .brick-wall span.on{background:var(--dorado)}
+  .brick-wall span.first{background:var(--papa);box-shadow:0 0 0 3px #fff}
+  /* barras */
+  .bars{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:190px 1fr 70px;align-items:center;gap:14px;font-size:17px}
+  .bar .track{height:26px;background:#efe6d3;border-radius:6px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--brasa);border-radius:6px}
+  .bar b{color:var(--brasa);font-size:20px}
+  /* manifiesto */
+  .manifesto{background:var(--tierra);color:#fff}
+  .manifesto h2{color:var(--papa)}
+  .manifesto blockquote{font-size:34px;line-height:1.35;font-weight:600;border-left:6px solid var(--dorado);padding-left:30px;max-width:1000px}
+  .manifesto blockquote em{color:var(--dorado);font-style:normal}
+  .manifesto .foot{color:#cbb9a6}
+  .tag{display:inline-block;background:var(--dorado);color:var(--tierra);font-weight:800;border-radius:999px;padding:8px 20px;font-size:22px;margin-top:34px}
+  /* pasos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px 18px}
+  .num{width:32px;height:32px;border-radius:50%;background:var(--brasa);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:16px}
+  .step p{font-size:16px}
+  /* timeline */
+  .tl{position:relative;margin-top:16px}
+  .tl-axis{display:grid;grid-template-columns:repeat(6,1fr);font-size:13px;color:var(--gris);font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--tierra);padding-bottom:6px;margin-bottom:12px}
+  .tl-row{position:relative;height:56px;margin-bottom:8px}
+  .tl-bar{position:absolute;top:0;height:48px;border-radius:10px;padding:6px 12px;color:#fff;font-size:14px;line-height:1.2;overflow:hidden}
+  .tl-bar b{display:block;font-size:15px}
+  .tl-out{position:absolute;top:4px;font-size:14px;line-height:1.2;color:var(--tierra)}
+  .tl-out b{display:block;font-size:15px}
+  .cards12 p{font-size:19px!important;color:#fbe9d2;margin-top:0}
+  .nino{position:absolute;top:-4px;bottom:0;background:repeating-linear-gradient(45deg,rgba(179,38,30,.07) 0 10px,transparent 10px 20px);border-left:2px dashed var(--brasa);border-right:2px dashed var(--brasa)}
+  .nino-lbl{position:absolute;top:-26px;font-size:12px;color:var(--brasa);font-weight:700}
+  /* controles */
+  #nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;z-index:5;font:13px system-ui;color:#cbb9a6}
+  #nav button{background:#3a2e27;color:#fff;border:0;border-radius:8px;width:36px;height:32px;font-size:16px;cursor:pointer}
+  #nav button:hover{background:var(--brasa)}
+  #progress{position:fixed;left:0;top:0;height:4px;background:var(--dorado);z-index:5;transition:width .25s}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    #deck{transform:none!important;width:1280px;height:auto}
+    .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+    #nav,#progress{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 PORTADA -->
+<section class="slide cover">
+  <div class="kicker">Propuesta de campaña · Rokys</div>
+  <h1>#LaPapaNosUne</h1>
+  <p>Una cadena de amor por la papa peruana. Rokys pone el primer ladrillo frente a El Niño; nuestros seguidores y todas las pollerías del Perú construyen el resto.</p>
+  <div class="brick-wall" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span class="on"></span><span></span><span></span>
+    <span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+    <span class="on"></span><span class="on"></span><span class="first"></span><span class="on"></span><span class="on"></span>
+  </div>
+  <div class="meta">Presentación ejecutiva · 14 de diciembre de 2026</div>
+</section>
+
+<!-- 2 RESUMEN -->
+<section class="slide">
+  <div class="kicker">Resumen ejecutivo</div>
+  <h2>El Niño encareció la papa y ya cambió las papas de las pollerías. Rokys puede ser la primera marca en responder con un gesto, no con una disculpa.</h2>
+  <div class="grid g3">
+    <div class="card accent"><h3>El problema</h3><p>El Niño Costero extraordinario dura hasta febrero de 2027. La papa única subió hasta 91% en un mes en Lima.</p></div>
+    <div class="card accent"><h3>La oportunidad</h3><p>Rokys, Norky's y Tori ya avisaron cambios en sus papas fritas. Nadie ha convertido la crisis en apoyo al agricultor.</p></div>
+    <div class="card accent"><h3>La propuesta</h3><p>Un fondo para familias productoras, una cadena de seguidores con premios y un hashtag abierto a todas las pollerías.</p></div>
+  </div>
+  <p class="muted" style="margin-top:28px">Cierre natural: Día Nacional de la Papa, 30 de mayo de 2027, con rendición de cuentas pública.</p>
+  <div class="foot"><span>#LaPapaNosUne · Rokys</span><span>2</span></div>
+</section>
+
+<!-- 3 EL NIÑO -->
+<section class="slide">
+  <div class="kicker">Contexto · El Niño 2026-2027</div>
+  <h2>No es un "Súper Niño" oficial, pero sí la categoría más alta: El Niño Costero extraordinario, hasta febrero de 2027.</h2>
+  <div class="grid g2" style="gap:36px">
+    <div>
+      <ul class="clean">
+        <li><b>Costa (Niño 1+2):</b> extraordinario hasta febrero, fuerte hasta mayo, termina en julio de 2027.</li>
+        <li><b>Pacífico central (Niño 3.4):</b> muy fuerte hasta febrero de 2027.</li>
+        <li><b>Doble golpe:</b> lluvias extremas en la costa norte y sequía en la sierra sur (nov. 2026 – abr. 2027).</li>
+        <li><b>Antecedentes:</b> 1997-98 dejó daños por US$ 3,500 millones; 2017, US$ 3,000 millones (1.6% del PBI).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Magnitud prevista en la costa</h3>
+      <div class="bars" style="margin-top:14px">
+        <div class="bar"><span>Dic 2026 – Feb 2027</span><div class="track"><div class="fill" style="width:100%"></div></div><b style="font-size:15px">Extraord.</b></div>
+        <div class="bar"><span>Mar – May 2027</span><div class="track"><div class="fill" style="width:70%;background:#d0653b"></div></div><b style="font-size:15px;color:#d0653b">Fuerte</b></div>
+        <div class="bar"><span>Jun – Jul 2027</span><div class="track"><div class="fill" style="width:35%;background:var(--dorado)"></div></div><b style="font-size:15px;color:#b07a22">Declive</b></div>
+      </div>
+      <p class="src">Fuente: Comunicado Oficial ENFEN N° 21-2026 (30 nov. 2026). Revisar el comunicado del 14 dic. 2026.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Recomendación de tono: decir "El Niño", no "Súper Niño", para no sonar alarmistas.</span><span>3</span></div>
+</section>
+
+<!-- 4 PAPA -->
+<section class="slide">
+  <div class="kicker">Impacto en la papa</div>
+  <h2>La papa es el cultivo de sierra más expuesto: se siembra en secano y depende de la lluvia. El golpe ya está en el precio.</h2>
+  <div class="grid g2" style="gap:36px">
+    <div class="card">
+      <h3>Alza del precio mayorista en Lima, último mes</h3>
+      <div class="bars" style="margin-top:16px">
+        <div class="bar"><span>Papa única</span><div class="track"><div class="fill" style="width:91%"></div></div><b>+91%</b></div>
+        <div class="bar"><span>Blanca y yungay</span><div class="track"><div class="fill" style="width:81%"></div></div><b>+81%</b></div>
+        <div class="bar"><span>Canchán</span><div class="track"><div class="fill" style="width:70%"></div></div><b>+70%</b></div>
+        <div class="bar"><span>Negra andina</span><div class="track"><div class="fill" style="width:62%"></div></div><b>+62%</b></div>
+      </div>
+      <p class="src">Fuente: Observatorio de Precios de El Comercio con datos del Midagri, dic. 2026.</p>
+    </div>
+    <div class="grid g2" style="gap:18px;align-content:start">
+      <div class="card"><div class="big">711<small> mil</small></div><div class="lbl">familias viven de la papa en 19 regiones</div></div>
+      <div class="card"><div class="big">6.5<small> Mt</small></div><div class="lbl">producción nacional 2024, primera de América Latina</div></div>
+      <div class="card"><div class="big">90<small>%</small></div><div class="lbl">de la producción está en la sierra</div></div>
+      <div class="card"><div class="big">−9<small>%</small></div><div class="lbl">cayó la producción agrícola nacional (nov. 2026)</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Proyección oficial para la papa 2027: −1.3% (Midagri). Gremios hablan de −30% a −40%, sin respaldo oficial.</span><span>4</span></div>
+</section>
+
+<!-- 5 POLLERÍAS -->
+<section class="slide">
+  <div class="kicker">Pollerías y El Niño</div>
+  <h2>Las pollerías son el gran comprador de papa, y el primer rubro masivo que tuvo que cambiar su producto.</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.5fr;gap:36px">
+    <div class="grid" style="gap:16px">
+      <div class="card"><div class="big">13–14<small> mil</small></div><div class="lbl">pollerías en el país</div></div>
+      <div class="card"><div class="big">300<small> mil t</small></div><div class="lbl">de papa al año para el pollo a la brasa</div></div>
+      <div class="card"><div class="big">160<small> M</small></div><div class="lbl">pollos a la brasa al año (APA, 2025)</div></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Marca</th><th>Respuesta en diciembre de 2026</th></tr>
+        <tr><td>Rokys</td><td>Sabor y textura de las papas fritas podrían variar temporalmente.</td></tr>
+        <tr><td>Norky's</td><td>Atribuye escasez y variación de calidad a El Niño. Sin alza de precio.</td></tr>
+        <tr><td>Tori</td><td>Reemplazará temporalmente sus papas fritas.</td></tr>
+        <tr><td>Independientes</td><td>Dejan la papa natural, retiran ensalada o suben precio (Huancayo: ¼ de pollo de S/ 18.90 a S/ 20).</td></tr>
+      </table>
+      <p style="margin-top:20px"><b style="color:var(--brasa)">Insight:</b> la conversación es defensiva, avisos y disculpas. El espacio del agradecimiento al agricultor está libre.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Fuentes: Midagri, Andina, Agraria, Infomercado, Infobae, Exitosa, El Comercio.</span><span>5</span></div>
+</section>
+
+<!-- 6 MANIFIESTO -->
+<section class="slide manifesto">
+  <div class="kicker" style="color:var(--dorado)">Concepto creativo</div>
+  <h2>De la disculpa al agradecimiento</h2>
+  <blockquote>
+    Este verano, nuestras papas pueden saber distinto.<br>
+    No porque cambiemos nosotros, sino porque el cielo cambió para quienes las siembran.<br>
+    Ellos nunca nos fallaron. <em>Hoy ponemos el primer ladrillo para no fallarles.</em>
+  </blockquote>
+  <div><span class="tag">Pon el tuyo · #LaPapaNosUne</span></div>
+  <div class="foot"><span>Manifiesto (borrador)</span><span>6</span></div>
+</section>
+
+<!-- 7 PRIMER LADRILLO -->
+<section class="slide">
+  <div class="kicker">El primer ladrillo de Rokys</div>
+  <h2>Rokys abre la "Casa de la Papa": cada aporte es un ladrillo visible, y el primero lo pone Rokys.</h2>
+  <div class="grid g3">
+    <div class="card accent"><h3>1 · Fondo semilla</h3><p>Monto inicial para semilla de calidad y kits de riego para familias de la sierra sur afectadas por la sequía.</p></div>
+    <div class="card accent"><h3>2 · Un sol por pollo</h3><p>S/ 1 por cada pollo entero vendido con el combo de campaña, con tope definido.</p></div>
+    <div class="card accent"><h3>3 · Compra directa</h3><p>Compromiso de comprar parte de la papa de 2027 a asociaciones de pequeños productores, a precio justo.</p></div>
+  </div>
+  <div class="card" style="margin-top:24px;background:var(--papa);border-color:var(--papa)">
+    <p><b>Aliados a convocar:</b> Centro Internacional de la Papa (CIP), Agro Rural (Midagri) y una ONG con presencia en Puno, Cusco o Huancavelica que ejecute y audite el fondo. El aliado da credibilidad y evita que la campaña parezca oportunista.</p>
+  </div>
+  <div class="foot"><span>Montos y topes por validar con Finanzas.</span><span>7</span></div>
+</section>
+
+<!-- 8 CADENA -->
+<section class="slide">
+  <div class="kicker">La cadena · seguidores</div>
+  <h2>Cada publicación con #LaPapaNosUne es un ladrillo: Rokys lo convierte en un aporte (p. ej. 1 kg de semilla).</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Publica</h3><p>Foto o video en Instagram o TikTok: tu plato de papa, la historia de tu familia con la papa o un mensaje al agricultor.</p></div>
+    <div class="step"><div class="num">2</div><h3>Etiqueta</h3><p>Usa #LaPapaNosUne y menciona a Rokys.</p></div>
+    <div class="step"><div class="num">3</div><h3>Pasa la posta</h3><p>Opcional: invita a un amigo y a la pollería de tu barrio.</p></div>
+    <div class="step"><div class="num">4</div><h3>Suma</h3><p>Tu ladrillo aparece en la Casa de la Papa y en el contador público. En local: ladrillo de cartón con QR.</p></div>
+  </div>
+  <table style="margin-top:18px;font-size:16px">
+    <tr><th>Premio</th><th>Para quién</th><th>Cuándo</th></tr>
+    <tr><td>Combo familiar Rokys</td><td>20 ladrillos al azar</td><td>Semanal</td></tr>
+    <tr><td>Pollo a la brasa por un año</td><td>La historia más votada del mes</td><td>Mensual</td></tr>
+    <tr><td>Viaje a la cosecha de papa (mayo)</td><td>Las 3 mejores historias</td><td>Final</td></tr>
+    <tr><td>Nombre en el muro de ladrillos</td><td>Todos los participantes válidos</td><td>Cierre</td></tr>
+  </table>
+  <div class="foot"><span>Sorteos sujetos a autorización de promociones comerciales y a las reglas de Meta y TikTok.</span><span>8</span></div>
+</section>
+
+<!-- 9 POLLERÍAS UNIDAS -->
+<section class="slide">
+  <div class="kicker">La posta a todas las pollerías</div>
+  <h2>"Querida competencia: este verano no competimos por la papa, la cuidamos."</h2>
+  <div class="grid g2" style="gap:36px">
+    <div>
+      <h3>Kit "Pollería amiga de la papa" (gratis)</h3>
+      <ul class="clean" style="margin-top:12px">
+        <li>Sello para vitrina y redes, sin marca Rokys.</li>
+        <li>Plantillas de post, historia y WhatsApp.</li>
+        <li>Fondo común administrado por el aliado técnico, no por Rokys.</li>
+        <li>Mapa público de pollerías unidas.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Por qué se sumarían</h3>
+      <ul class="clean" style="margin-top:12px">
+        <li>Todas enfrentan el mismo reclamo de clientes por las papas: sumarse les da una respuesta positiva, lista y gratuita.</li>
+        <li>Un fondo gestionado por un tercero quita el temor de "hacerle publicidad a Rokys".</li>
+        <li>Las pollerías de barrio pueden sumarse solo con difusión.</li>
+        <li>Amplificar con la APA y gremios de restaurantes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Carta abierta en la Fase 3 (desde el 25 de enero de 2027).</span><span>9</span></div>
+</section>
+
+<!-- 10 ROADMAP -->
+<section class="slide">
+  <div class="kicker">Plan por fases</div>
+  <h2>Cinco meses: del pico de El Niño al Día Nacional de la Papa.</h2>
+  <div class="tl">
+    <div class="tl-axis"><span>Dic 2026</span><span>Ene 2027</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span></div>
+    <div style="position:relative">
+      <div class="nino" style="left:16.67%;width:50%;top:0;bottom:0"></div>
+      <div class="nino-lbl" style="left:calc(16.67% + 8px);bottom:-24px;top:auto;position:absolute">Pico de El Niño: enero a marzo</div>
+      <div class="tl-row" style="margin-top:30px"><div class="tl-bar" style="left:7.5%;width:7%;background:var(--gris)"><b>F0</b></div><div class="tl-out" style="left:calc(14.5% + 10px)"><b>F0 · Alistamiento</b>15 – 27 dic</div></div>
+      <div class="tl-row"><div class="tl-bar" style="left:15%;width:7.2%;background:var(--brasa-osc)"><b>F1</b></div><div class="tl-out" style="left:calc(22.2% + 10px)"><b>F1 · El primer ladrillo</b>28 dic – 10 ene · manifiesto, fondo y combo</div></div>
+      <div class="tl-row"><div class="tl-bar" style="left:22.2%;width:27.8%;background:var(--brasa)"><b>F2 · La cadena de seguidores</b>11 ene – 28 feb · concurso y sorteos</div></div>
+      <div class="tl-row"><div class="tl-bar" style="left:30.5%;width:69.5%;background:#d0653b"><b>F3 · La posta a las pollerías</b>desde el 25 ene · carta abierta, kit y mapa</div></div>
+      <div class="tl-row"><div class="tl-bar" style="left:50%;width:50%;background:#b07a22"><b>F4 · La cosecha</b>entrega del fondo, viaje de ganadores, evento 30 de mayo</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>F0: alianza con aliado técnico, monto del fondo, bases legales, web de la Casa de la Papa y kit para pollerías.</span><span>10</span></div>
+</section>
+
+<!-- 11 KPIs y riesgos -->
+<section class="slide">
+  <div class="kicker">Cómo medimos · qué cuidamos</div>
+  <h2>Éxito = ladrillos sumados, pollerías unidas y dinero que llega al productor.</h2>
+  <div class="grid g2" style="gap:36px">
+    <table>
+      <tr><th>KPI</th><th>Meta propuesta</th></tr>
+      <tr><td>Publicaciones válidas</td><td>25,000</td></tr>
+      <tr><td>Pollerías unidas</td><td>300, al menos 3 cadenas grandes</td></tr>
+      <tr><td>Fondo entregado</td><td>100% auditado</td></tr>
+      <tr><td>Sentimiento positivo</td><td>+15 pts vs. semana del aviso de papas</td></tr>
+    </table>
+    <div>
+      <h3>Riesgos y respuesta</h3>
+      <ul class="clean" style="margin-top:10px">
+        <li><b>Oportunismo:</b> monto y aliado anunciados desde el día uno.</li>
+        <li><b>Las papas siguen cambiando:</b> el mensaje lo asume, no promete.</li>
+        <li><b>Tragedia por lluvias:</b> tono de pausa listo; parte del fondo a emergencia.</li>
+        <li><b>Datos desactualizados:</b> revisar cada comunicado ENFEN.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Metas propuestas, por validar con Marketing y Comercial.</span><span>11</span></div>
+</section>
+
+<!-- 12 DECISIONES -->
+<section class="slide cover" style="justify-content:flex-start;padding-top:80px">
+  <div class="kicker">Para aprobar esta semana</div>
+  <h1 style="font-size:54px">Cuatro decisiones para lanzar el 28 de diciembre</h1>
+  <div class="grid g2 cards12" style="margin-top:36px;gap:20px;max-width:1100px">
+    <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff"><h3 style="color:var(--papa)">1 · Monto del primer ladrillo</h3><p>Fondo semilla inicial y tope del "sol por pollo".</p></div>
+    <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff"><h3 style="color:var(--papa)">2 · Aliado técnico</h3><p>CIP, Agro Rural u ONG regional que ejecute y audite.</p></div>
+    <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff"><h3 style="color:var(--papa)">3 · Legal</h3><p>Autorización de sorteos, bases, datos personales (Ley 29733).</p></div>
+    <div class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff"><h3 style="color:var(--papa)">4 · Hashtag final</h3><p>#LaPapaNosUne frente a #CadenaDeLaPapa y #UnLadrilloPorLaPapa.</p></div>
+  </div>
+  <div class="meta">Cifras de prensa y comunicados al 14 dic. 2026: verificar en la fuente original antes de publicar piezas.</div>
+</section>
+
+</div></div>
+
+<div id="nav"><span id="count"></span><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const deck=document.getElementById('deck');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='scale('+s+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  });
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('stage').addEventListener('click',e=>{ if(e.target.closest('a,button'))return; show(e.clientX>innerWidth/2?i+1:i-1); });
+  fit();show(i);
+</script>
+</body>
+</html>
