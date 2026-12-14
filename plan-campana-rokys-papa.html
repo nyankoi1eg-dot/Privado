@@ -3,294 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rokys · Cadena de amor por la papa peruana · Plan de campaña</title>
+<title>Rokys · #LaPapaNosUne · Plan de campaña</title>
 <style>
   :root{--brasa:#B3261E;--brasa-osc:#7A1712;--dorado:#E9A23B;--papa:#F4E3B5;--crema:#FBF6EA;--tierra:#4A3426;--texto:#2B211A;--gris:#7A6E64;--linea:#E6DCC8}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--crema);color:var(--texto);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6}
-  header.hero{background:radial-gradient(circle at 85% 20%,#d2462f 0,var(--brasa) 35%,var(--brasa-osc) 100%);color:#fff;padding:64px 24px 56px}
-  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
-  header.hero .wrap{padding:0}
+  body{margin:0;background:var(--crema);color:var(--texto);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  header.hero{background:radial-gradient(circle at 85% 20%,#d2462f 0,var(--brasa) 35%,var(--brasa-osc) 100%);color:#fff;padding:60px 0 52px}
   .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--papa)}
   header.hero h1{font-size:52px;line-height:1.05;margin:12px 0 14px;font-weight:800}
   header.hero p{font-size:20px;color:#fbe9d2;margin:0;max-width:720px}
-  header.hero .meta{margin-top:22px;font-size:14px;color:#f5d3b8}
+  header.hero .meta{margin-top:20px;font-size:14px;color:#f5d3b8}
   nav.toc{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:2}
-  nav.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px 24px;white-space:nowrap;font-size:14px}
+  nav.toc .wrap{display:flex;gap:20px;overflow-x:auto;padding:12px 24px;white-space:nowrap;font-size:14px}
   nav.toc a{color:var(--tierra);text-decoration:none;font-weight:600}
   nav.toc a:hover{color:var(--brasa)}
-  main{padding:24px 0 64px}
-  section{padding-top:28px}
-  h2{font-size:30px;line-height:1.2;color:var(--tierra);margin:24px 0 12px;font-weight:800;border-top:3px solid var(--dorado);padding-top:22px}
-  h3{font-size:19px;color:var(--tierra);margin:22px 0 6px}
+  main{padding:8px 0 56px}
+  h2{font-size:30px;line-height:1.2;color:var(--tierra);margin:40px 0 12px;font-weight:800;border-top:3px solid var(--dorado);padding-top:22px}
+  h3{font-size:19px;color:var(--tierra);margin:20px 0 6px}
   p{margin:10px 0}
   .lead{font-size:19px;font-weight:600;color:var(--tierra)}
   a{color:var(--brasa)}
-  ul,ol{padding-left:24px}
-  li{margin:6px 0}
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+  ul,ol{padding-left:24px} li{margin:6px 0}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+  .tile{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--brasa);border-radius:12px;padding:16px}
+  .tile b{display:block;font-size:32px;color:var(--brasa);line-height:1}
+  .tile span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--tierra)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:#fff;border:1px solid var(--linea)}
   th{text-align:left;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);background:#f6efe0;padding:10px 12px;border-bottom:2px solid var(--tierra)}
   td{padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
   td:first-child{font-weight:700;color:var(--tierra)}
   .note{background:var(--papa);border-radius:10px;padding:14px 18px;font-size:15.5px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-  .kpi{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--brasa);border-radius:12px;padding:16px}
-  .kpi b{display:block;font-size:34px;color:var(--brasa);line-height:1}
-  .kpi span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--tierra)}
-  .bars{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px 20px;margin:14px 0}
-  .bar{display:grid;grid-template-columns:170px 1fr 60px;align-items:center;gap:12px;font-size:15px}
-  .track{height:20px;background:#efe6d3;border-radius:5px;overflow:hidden}
-  .fill{height:100%;background:var(--brasa)}
-  .bar b{color:var(--brasa)}
-  .src{font-size:13px;color:var(--gris)}
   blockquote{margin:18px 0;background:var(--tierra);color:#fff;border-left:6px solid var(--dorado);border-radius:10px;padding:20px 26px;font-size:20px;line-height:1.5;font-weight:600}
   blockquote em{color:var(--dorado);font-style:normal}
-  .phases{list-style:none;padding:0;margin:16px 0;border-left:3px solid var(--brasa)}
-  .phases li{position:relative;padding:4px 0 14px 22px;margin:0}
-  .phases li:before{content:"";position:absolute;left:-9px;top:10px;width:15px;height:15px;border-radius:50%;background:var(--brasa);border:3px solid var(--crema)}
-  .phases .when{display:inline-block;font-size:13px;font-weight:700;color:var(--brasa);letter-spacing:.04em}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .box{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px 18px}
+  .box h3{margin:0 0 6px;font-size:17px}
+  .box p{margin:0;font-size:15.5px}
+  /* fases */
+  .phase{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--brasa);border-radius:12px;padding:18px 22px;margin:16px 0}
+  .phase header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .phase h3{margin:0;font-size:21px}
+  .phase .when{font-size:13px;font-weight:700;color:var(--brasa);letter-spacing:.05em;text-transform:uppercase}
+  .phase .goal{margin:6px 0 10px;color:var(--gris);font-size:15.5px}
+  .phase ol{margin:0}
+  .phase .who{display:inline-block;font-size:12px;font-weight:700;color:var(--tierra);background:var(--papa);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:1px}
+  .phase .out{margin-top:10px;font-size:15px;border-top:1px dashed var(--linea);padding-top:8px}
+  .p0{border-left-color:var(--gris)}.p1{border-left-color:var(--brasa-osc)}.p2{border-left-color:var(--brasa)}.p3{border-left-color:#d0653b}.p4{border-left-color:#b07a22}
+  /* mockup comentario */
+  .mock{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px 16px;max-width:520px;font-size:15px;margin:14px 0}
+  .mock .c{display:flex;gap:10px;margin:8px 0}
+  .mock .av{width:30px;height:30px;border-radius:50%;background:var(--dorado);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+  .mock .c b{color:var(--tierra)}
   footer{border-top:1px solid var(--linea);padding:24px 0 48px;font-size:13px;color:var(--gris)}
-  @media (max-width:700px){header.hero h1{font-size:38px}.kpis{grid-template-columns:1fr 1fr}.bar{grid-template-columns:110px 1fr 50px}}
-  @media print{nav.toc{display:none}body{font-size:12pt}h2{break-after:avoid}table,blockquote,.bars{break-inside:avoid}}
+  @media (max-width:760px){header.hero h1{font-size:38px}.tiles{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{font-size:12pt}.phase,table,blockquote{break-inside:avoid}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">Plan de campaña · Rokys</div>
-    <h1>#LaPapaNosUne</h1>
-    <p>Cadena de amor por la papa peruana frente a El Niño 2026-2027. Investigación, concepto, mecánica y plan.</p>
-    <div class="meta">Al 14 de diciembre de 2026</div>
-  </div>
-</header>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Plan de campaña · Rokys</div>
+  <h1>#LaPapaNosUne</h1>
+  <p>Una cadena de amor por la papa peruana frente a El Niño. Rokys pone el primer ladrillo; los seguidores y todas las pollerías construyen el resto.</p>
+  <div class="meta">14 de diciembre de 2026</div>
+</div></header>
 
 <nav class="toc"><div class="wrap">
-  <a href="#resumen">Resumen</a><a href="#nino">El Niño</a><a href="#papa">La papa</a><a href="#pollerias">Pollerías</a><a href="#marca">Rokys</a><a href="#concepto">Concepto</a><a href="#participacion">Participación</a><a href="#convocatoria">Pollerías unidas</a><a href="#fases">Plan</a><a href="#kpis">KPIs y riesgos</a><a href="#fuentes">Fuentes</a>
+  <a href="#contexto">Contexto</a><a href="#idea">Idea</a><a href="#participacion">Participación</a><a href="#pollerias">Pollerías</a><a href="#etapas">Etapas paso a paso</a><a href="#metas">Metas y legal</a><a href="#fuentes">Fuentes</a>
 </div></nav>
 
 <main class="wrap">
 
-<section id="resumen">
-  <h2>Resumen ejecutivo</h2>
-  <p class="lead">Rokys lanza #LaPapaNosUne, una cadena de amor por la papa peruana. Rokys pone el primer ladrillo con un fondo de apoyo a familias productoras golpeadas por El Niño. Sus seguidores suman ladrillos con contenido, y las demás pollerías reciben la posta.</p>
-  <ul>
-    <li><b>El problema es real y público.</b> El ENFEN mantiene la alerta por El Niño Costero de magnitud extraordinaria hasta febrero de 2027. La papa única subió entre 78% y 91% en un mes en los mercados mayoristas de Lima.</li>
-    <li><b>Rokys ya está en la noticia.</b> Junto con Norky's y Tori, anunció en diciembre de 2026 que sus papas fritas pueden cambiar temporalmente de sabor y textura. La campaña convierte ese aviso en un gesto: <i>nuestras papas pueden cambiar este verano; nuestro amor por la papa peruana, no</i>.</li>
-    <li><b>La pollería es el mayor aliado comercial de la papa.</b> Entre 13,000 y 14,000 pollerías usan cerca de 300 mil toneladas de papa al año. Si el rubro se une, el impacto sobre las 711 mil familias productoras será tangible.</li>
-    <li><b>El cierre tiene fecha natural:</b> el Día Nacional de la Papa, el 30 de mayo de 2027, con una rendición de cuentas pública del fondo.</li>
-  </ul>
-</section>
-
-<section id="nino">
-  <h2>El "Súper Niño" 2026-2027: estado actual</h2>
-  <p class="lead">El Niño Costero está en curso con magnitud extraordinaria y duraría hasta julio de 2027, según el Comunicado Oficial ENFEN N° 21-2026 del 30 de noviembre de 2026.</p>
-  <ul>
-    <li><b>Costa peruana (región Niño 1+2):</b> extraordinario hasta febrero de 2027, fuerte hasta mayo y en declive hasta julio.</li>
-    <li><b>Pacífico central (región Niño 3.4):</b> muy fuerte hasta febrero de 2027; luego vuelve a neutral en otoño.</li>
-    <li><b>Doble golpe:</b> lluvias extremas en la costa norte y déficit hídrico en la sierra sur. El Cenepred prevé un mayor riesgo de sequía en el sur entre noviembre de 2026 y abril de 2027.</li>
-    <li><b>Próximo comunicado del ENFEN:</b> lunes 14 de diciembre de 2026. Conviene revisarlo antes de cerrar las piezas.</li>
-  </ul>
-  <p><b>Sobre el término.</b> "Súper Niño" es una etiqueta de los medios, no una categoría oficial. En abril de 2026, el ENFEN pidió cautela frente a ese término. Hoy, la escala oficial habla de <i>El Niño Costero extraordinario</i>, la categoría más alta. En las piezas recomendamos decir "El Niño" o "este Niño extraordinario" para no sonar alarmistas.</p>
-  <p><b>Antecedentes:</b> El Niño de 1997-1998 causó daños por unos US$ 3,500 millones y El Niño Costero de 2017, por unos US$ 3,000 millones (1.6% del PBI, según el BCRP).</p>
-</section>
-
-<section id="papa">
-  <h2>Impacto en la papa peruana</h2>
-  <p class="lead">La papa es el cultivo de sierra más expuesto a este Niño, porque se siembra en secano y depende de la lluvia. El golpe ya se ve en los precios.</p>
-  <div class="kpis">
-    <div class="kpi"><b>711 mil</b><span>familias viven de la papa en 19 regiones</span></div>
-    <div class="kpi"><b>6.52 Mt</b><span>producción nacional en 2024, primera de América Latina</span></div>
-    <div class="kpi"><b>3,000+</b><span>variedades nativas</span></div>
-    <div class="kpi"><b>90%</b><span>de la producción está en la sierra</span></div>
+<section id="contexto">
+  <h2>Contexto en 30 segundos</h2>
+  <p class="lead">El Niño encareció la papa y ya cambió las papas de las pollerías. Todas las marcas se disculparon; ninguna agradeció al agricultor.</p>
+  <div class="tiles">
+    <div class="tile"><b>Feb 2027</b><span>El Niño Costero extraordinario se extiende al menos hasta esa fecha (ENFEN)</span></div>
+    <div class="tile"><b>+91%</b><span>subió la papa única en un mes en los mercados mayoristas de Lima</span></div>
+    <div class="tile"><b>711 mil</b><span>familias viven de la papa, el 90% en la sierra</span></div>
+    <div class="tile"><b>300 mil t</b><span>de papa al año usan las 13 a 14 mil pollerías del país</span></div>
   </div>
-  <p><b>Por qué importa la papa.</b> Se cultiva en unas 324 mil hectáreas, sobre todo en Puno, Huánuco, Cusco, Cajamarca, Huancavelica y Junín.</p>
-  <h3>Cómo la golpea El Niño</h3>
-  <ol>
-    <li>Estrés térmico entre julio y noviembre de 2026, durante la siembra.</li>
-    <li>Sequía en la sierra sur y lluvias extremas en el norte entre diciembre de 2026 y marzo de 2027, en pleno desarrollo del cultivo.</li>
-    <li>Lluvias que cortan carreteras y encarecen el transporte a Lima.</li>
-    <li>Menos siembra en Puno, Huánuco y Lima por plagas, enfermedades y fertilizantes caros (encuesta ENIS del Midagri).</li>
-  </ol>
-  <h3>Alza del precio mayorista en Lima, último mes</h3>
-  <div class="bars">
-    <div class="bar"><span>Papa única</span><div class="track"><div class="fill" style="width:91%"></div></div><b>+91%</b></div>
-    <div class="bar"><span>Blanca y yungay</span><div class="track"><div class="fill" style="width:81%"></div></div><b>+81%</b></div>
-    <div class="bar"><span>Canchán</span><div class="track"><div class="fill" style="width:70%"></div></div><b>+70%</b></div>
-    <div class="bar"><span>Negra andina</span><div class="track"><div class="fill" style="width:62%"></div></div><b>+62%</b></div>
-    <span class="src">Fuente: Observatorio de Precios de El Comercio, con datos del Midagri, diciembre de 2026.</span>
+  <ul>
+    <li><b>Doble golpe:</b> sequía en la sierra sur y lluvias extremas en el norte, en plena campaña de papa.</li>
+    <li><b>Pollerías:</b> Rokys, Norky's y Tori avisaron en diciembre que sus papas fritas pueden cambiar. Las pequeñas suben precios o retiran guarniciones.</li>
+    <li><b>Tono:</b> "Súper Niño" no es un término oficial; en las piezas decimos "El Niño".</li>
+  </ul>
+</section>
+
+<section id="idea">
+  <h2>La idea: el primer ladrillo</h2>
+  <p class="lead">Cada aporte es un ladrillo de la "Casa de la Papa". Rokys pone el primero, cada comentario de un seguidor suma uno y cada pollería que se une suma una fila.</p>
+  <div class="three">
+    <div class="box"><h3>1 · Fondo semilla</h3><p>Semilla y riego para familias productoras de la sierra sur afectadas por la sequía.</p></div>
+    <div class="box"><h3>2 · Un sol por pollo</h3><p>S/ 1 por cada pollo entero del combo de campaña, con tope.</p></div>
+    <div class="box"><h3>3 · Compra directa</h3><p>Parte de la papa de 2027 se compra a pequeños productores, a precio justo.</p></div>
   </div>
-  <h3>Otras cifras</h3>
-  <table>
-    <tr><th>Indicador</th><th>Dato</th><th>Fuente</th></tr>
-    <tr><td>Precio mayorista de la papa única</td><td>S/ 3.08 por kg (+78% según Midagri)</td><td>Midagri, vía Infobae</td></tr>
-    <tr><td>Producción agrícola nacional</td><td>−9%</td><td>Infobae, 25 nov. 2026</td></tr>
-    <tr><td>Proyección oficial de producción de papa 2027</td><td>−1.3% frente a 2026</td><td>Midagri, vía La República</td></tr>
-    <tr><td>Proyección gremial de producción de papa</td><td>−30% a −40%</td><td>Dirigente gremial, sin respaldo oficial</td></tr>
-    <tr><td>Antecedente: El Niño 2023</td><td>−10% en la producción nacional</td><td>Prensa especializada</td></tr>
-  </table>
-  <p>El ministro de Desarrollo Agrario, Marco Vinelli, descarta desabastecimiento en Lima. La brecha entre la cifra oficial (−1.3%) y la gremial (−30% a −40%) es grande. En las piezas usamos el alza de precios, que está medida, y no las proyecciones.</p>
-</section>
-
-<section id="pollerias">
-  <h2>Pollerías y El Niño</h2>
-  <p class="lead">Las pollerías son el primer sector de consumo masivo que ha cambiado su producto por este Niño. Las grandes cadenas ya avisaron cambios en sus papas, y las pequeñas están subiendo precios.</p>
-  <h3>El peso del rubro sobre la papa</h3>
-  <ul>
-    <li>Entre 13,000 y 14,000 pollerías en el país, la mayoría en Lima (Midagri, Observatorio PRODUCEmpresarial).</li>
-    <li>Unos 160 millones de pollos a la brasa al año (APA, 2025), cerca de 987 mil cada domingo.</li>
-    <li>Cerca de 300 mil toneladas de papa al año van a la cadena del pollo a la brasa. Una pollería puede usar más de 100 kg diarios (Midagri).</li>
-    <li>El sector mueve más de S/ 12,000 millones al año.</li>
-  </ul>
-  <h3>Qué está pasando en diciembre de 2026</h3>
-  <table>
-    <tr><th>Actor</th><th>Respuesta</th></tr>
-    <tr><td>Rokys</td><td>Comunicado: el sabor y la textura de las papas fritas podrían variar temporalmente. No precisó reemplazo ni duración.</td></tr>
-    <tr><td>Norky's</td><td>Atribuye la escasez y la variación de calidad a El Niño. No anuncia alzas de precio ni cambios de porción.</td></tr>
-    <tr><td>Tori</td><td>Sustituirá temporalmente sus papas fritas por otra opción hasta que se normalice la producción.</td></tr>
-    <tr><td>Pollerías independientes</td><td>Algunas dejan la papa natural, otras retiran la ensalada o prueban el camote. En Huancayo, el cuarto de pollo pasó de S/ 18.90 a S/ 20.</td></tr>
-  </table>
-  <p class="note"><b>Lectura para la campaña.</b> El consumidor ya asocia El Niño con "me cambiaron las papas". La conversación es defensiva: avisos y disculpas. Ninguna marca ha convertido la crisis en un gesto hacia el agricultor. Ese espacio está libre, y Rokys puede ocuparlo primero.</p>
-</section>
-
-<section id="marca">
-  <h2>Rokys como marca</h2>
-  <p class="lead">Rokys es una de las pollerías más tradicionales del Perú, con escala nacional y un tono popular y cercano. Eso la hace creíble para hablar de la papa y del agricultor.</p>
-  <ul>
-    <li><b>Origen:</b> negocio de la familia Kiyán, de raíces japonesas, con una historia ligada a los inicios de la pollería en Lima (1976, según El Comercio).</li>
-    <li><b>Escala:</b> el Grupo Rokys tiene siete marcas (Rokys, Rodizio, Viena, Sopranos, Scencia, entre otras) y más de 100 locales en Lima y regiones. Las cifras de locales varían entre fuentes; conviene confirmarlas internamente.</li>
-    <li><b>Antecedentes de comunicación:</b> el "Día Rokys" (¼ de pollo con papas a S/ 10.90) y la campaña patria "Comamos libres", pensada para compartirse por WhatsApp. La marca ya sabe hacer piezas que circulan de persona a persona.</li>
-    <li><b>Activos para esta campaña:</b> red de locales en regiones productoras, canal telefónico y delivery, y un reconocimiento de marca "de toda la vida".</li>
-  </ul>
-  <p><b>Tono propuesto:</b> cálido, agradecido y directo. Rokys no se disculpa por las papas: agradece a quien las siembra.</p>
-</section>
-
-<section id="concepto">
-  <h2>Concepto creativo: el primer ladrillo</h2>
-  <p class="lead">Idea central: <i>la papa nos ha dado de comer por 8,000 años; este verano nos toca a nosotros</i>. Rokys pone el primer ladrillo de una casa que construimos entre todos para quienes siembran la papa.</p>
-  <p><b>Hashtag:</b> #LaPapaNosUne. Alternativas para testear: #CadenaDeLaPapa y #UnLadrilloPorLaPapa.</p>
-  <p><b>La metáfora.</b> Cada aporte es un ladrillo de una "Casa de la Papa", visible en una web y en los locales. Rokys pone el primero, los seguidores suman los suyos y cada pollería que se une pone una fila entera. La casa crece en público, y el avance se ve.</p>
-  <h3>El primer ladrillo de Rokys (a validar con Finanzas)</h3>
-  <ol>
-    <li><b>Fondo semilla:</b> un monto inicial para semilla de calidad y kits de riego o protección para familias de la sierra sur afectadas por la sequía.</li>
-    <li><b>Un sol por pollo:</b> S/ 1 por cada pollo entero vendido con el combo de campaña, con un tope definido.</li>
-    <li><b>Compra directa:</b> compromiso de comprar parte de la papa de 2027 a asociaciones de pequeños productores, a un precio justo pactado.</li>
-  </ol>
-  <p><b>Aliados sugeridos (por contactar):</b> el Centro Internacional de la Papa (CIP), Agro Rural del Midagri y una ONG con presencia en Puno, Cusco o Huancavelica que ejecute y audite el fondo. El aliado da credibilidad y evita que la campaña parezca oportunista.</p>
-  <h3>Manifiesto (borrador)</h3>
+  <p>Un aliado técnico ejecuta y audita el fondo: el Centro Internacional de la Papa (CIP), Agro Rural del Midagri o una ONG con presencia en Puno, Cusco o Huancavelica.</p>
   <blockquote>
     Este verano, nuestras papas pueden saber distinto.<br>
     No porque cambiemos nosotros, sino porque el cielo cambió para quienes las siembran.<br>
-    Ellos nunca nos fallaron. <em>Hoy ponemos el primer ladrillo para no fallarles.</em><br>
-    Pon el tuyo. #LaPapaNosUne
+    <em>Hoy ponemos el primer ladrillo para no fallarles.</em> Pon el tuyo. #LaPapaNosUne
   </blockquote>
 </section>
 
 <section id="participacion">
-  <h2>Participación de seguidores y premios</h2>
-  <p class="lead">Cada publicación válida con #LaPapaNosUne es un ladrillo. Rokys lo convierte en un aporte al fondo, por ejemplo 1 kg de semilla, y lo suma al contador público.</p>
+  <h2>Participación: un comentario, un ladrillo</h2>
+  <p class="lead">Los seguidores participan comentando en las publicaciones de la campaña en Instagram y Facebook. Cada comentario válido suma un ladrillo, que Rokys convierte en un aporte al fondo (por ejemplo, 1 kg de semilla).</p>
   <h3>Cómo se participa</h3>
   <ol>
-    <li>Publica en Instagram o TikTok una foto o un video con una de tres consignas: <i>tu plato de papa favorito</i>, <i>la historia de tu familia con la papa</i> o <i>un mensaje para quien la siembra</i>.</li>
-    <li>Usa #LaPapaNosUne y menciona a Rokys.</li>
-    <li>Opcional: pasa la posta y nombra a la persona y a la pollería de tu barrio que quieres que se unan.</li>
-    <li>Tu ladrillo aparece en la Casa de la Papa (web) y suma al contador.</li>
+    <li>Entra a la publicación de la semana de #LaPapaNosUne en el Instagram o el Facebook de Rokys.</li>
+    <li>Comenta respondiendo a la consigna de la semana y agrega #LaPapaNosUne.</li>
+    <li>Opcional: menciona a la pollería de tu barrio para invitarla a sumarse.</li>
+    <li>Tu comentario suma un ladrillo al contador y entra al sorteo de la semana.</li>
   </ol>
+  <div class="mock">
+    <div style="font-weight:700;color:var(--tierra);margin-bottom:6px">Ejemplo de comentarios en la publicación</div>
+    <div class="c"><div class="av">M</div><div><b>maria.q</b> Para la familia que siembra en Huancavelica: gracias por cada papa de mi infancia. #LaPapaNosUne</div></div>
+    <div class="c"><div class="av" style="background:var(--brasa)">J</div><div><b>jose_r</b> Mi plato favorito: papa a la huancaína de mi abuela. Me sumo. #LaPapaNosUne</div></div>
+    <div class="c"><div class="av" style="background:var(--tierra)">R</div><div><b>Rokys</b> ¡Ladrillo número 1,204! Gracias, José.</div></div>
+  </div>
+  <h3>Consignas semanales (una publicación nueva cada lunes)</h3>
+  <ul>
+    <li>Tu plato de papa favorito.</li>
+    <li>Un mensaje para quien siembra la papa.</li>
+    <li>La papa en la historia de tu familia.</li>
+    <li>¿Qué pollería invitarías a la cadena?</li>
+  </ul>
   <h3>Premios</h3>
   <table>
-    <tr><th>Premio</th><th>Para quién</th><th>Frecuencia</th></tr>
-    <tr><td>Combo familiar Rokys</td><td>20 ladrillos al azar</td><td>Semanal</td></tr>
-    <tr><td>Pollo a la brasa por un año (uno por mes)</td><td>La historia más votada del mes</td><td>Mensual</td></tr>
-    <tr><td>Viaje con acompañante a una comunidad papera durante la cosecha (mayo)</td><td>Las tres mejores historias de la campaña</td><td>Final</td></tr>
-    <tr><td>Nombre grabado en el muro de ladrillos de la Casa de la Papa en un local Rokys</td><td>Todos los participantes válidos</td><td>Al cierre</td></tr>
-    <tr><td>Insignia digital «Ladrillo fundador»</td><td>Los primeros 1,000 participantes</td><td>Lanzamiento</td></tr>
+    <tr><th>Premio</th><th>Cómo se gana</th><th>Frecuencia</th></tr>
+    <tr><td>Combo familiar Rokys</td><td>20 comentarios sorteados en vivo</td><td>Semanal</td></tr>
+    <tr><td>Pollo a la brasa por un año (uno al mes)</td><td>El comentario más votado del mes, elegido por un jurado entre los 10 con más "me gusta"</td><td>Mensual</td></tr>
+    <tr><td>Viaje a la cosecha de papa con acompañante (mayo)</td><td>Los tres mejores comentarios de la campaña</td><td>Final</td></tr>
+    <tr><td>Nombre en el muro de ladrillos de un local Rokys</td><td>Todos los participantes con comentario válido</td><td>Cierre</td></tr>
   </table>
-  <p><b>En el local:</b> el combo de campaña trae un ladrillo de cartón con código QR. El cliente lo escanea, escribe su mensaje y suma un ladrillo sin necesidad de redes.</p>
+  <p><b>Comentario válido:</b> uno por persona y por publicación al día, con el hashtag, en una cuenta real y sin contenido ofensivo. Los community managers moderan y cuentan.</p>
 </section>
 
-<section id="convocatoria">
+<section id="pollerias">
   <h2>Convocatoria a todas las pollerías</h2>
-  <p class="lead">#LaPapaNosUne es abierta y no tiene una marca dueña. Cualquier pollería, grande o de barrio, puede sumarse en una semana y poner su propia fila de ladrillos.</p>
-  <p><b>La posta pública.</b> En la tercera semana, Rokys publica una carta abierta: «Querida competencia: este verano no competimos por la papa, la cuidamos». La carta nombra a las cadenas grandes y a la pollería de barrio, con respeto y sin ironía.</p>
-  <h3>Kit «Pollería amiga de la papa» (descargable y gratuito)</h3>
+  <p class="lead">El hashtag no tiene una marca dueña. Rokys publica una carta abierta, «Querida competencia: este verano no competimos por la papa, la cuidamos», y entrega un kit gratuito a cualquier pollería que quiera sumarse.</p>
   <ul>
-    <li>Sello para vitrina y redes, sin la marca Rokys.</li>
-    <li>Plantillas de post, historia y mensaje de WhatsApp.</li>
-    <li>Ficha para aportar al fondo común, administrado por el aliado técnico y no por Rokys.</li>
-    <li>Mapa de pollerías unidas en la web de la Casa de la Papa.</li>
+    <li><b>Kit:</b> sello «Pollería amiga de la papa» sin la marca Rokys, plantillas de publicación y ficha de aporte al fondo común.</li>
+    <li><b>Fondo común:</b> lo administra el aliado técnico, no Rokys. Así nadie siente que le hace publicidad a la competencia.</li>
+    <li><b>Mínimo para sumarse:</b> publicar con el hashtag. Las cadenas grandes aportan además al fondo.</li>
   </ul>
-  <p><b>Compromiso mínimo para sumarse:</b> un aporte al fondo común (monto libre o por pollo vendido) y comunicar con el hashtag. A las pollerías pequeñas les basta con la difusión.</p>
-  <p><b>Por qué otras marcas se sumarían:</b> todas enfrentan el mismo reclamo de los clientes por las papas, y sumarse les da una respuesta positiva, lista y gratuita. Que el fondo lo gestione un tercero les quita el temor de "hacerle publicidad a Rokys".</p>
-  <p><b>Gremios a invitar:</b> la Asociación Peruana de Avicultura (APA) y los gremios de restaurantes, para amplificar la convocatoria.</p>
 </section>
 
-<section id="fases">
-  <h2>Plan por fases</h2>
-  <p class="lead">La campaña va del 15 de diciembre de 2026 al 30 de mayo de 2027. Acompaña el pico de El Niño (de enero a marzo) y cierra en el Día Nacional de la Papa.</p>
-  <ol class="phases">
-    <li><span class="when">15 – 27 DIC 2026</span><h3 style="margin-top:2px">Fase 0 · Alistamiento</h3>Alianza con el aliado técnico, monto del fondo, bases legales y autorización de la promoción, web de la Casa de la Papa y kit para pollerías.</li>
-    <li><span class="when">28 DIC 2026 – 10 ENE 2027</span><h3 style="margin-top:2px">Fase 1 · El primer ladrillo</h3>Manifiesto en video, anuncio del fondo y combo de campaña en locales y delivery. Reemplaza el tono de disculpa del comunicado sobre las papas. Pieza principal: una familia productora de la sierra sur coloca el primer ladrillo junto a un maestro pollero de Rokys.</li>
-    <li><span class="when">11 ENE – 28 FEB 2027</span><h3 style="margin-top:2px">Fase 2 · La cadena</h3>Concurso de seguidores, sorteos semanales, contador público de ladrillos e historias de agricultores cada semana. Creadores de contenido de cocina y de regiones paperas encienden la cadena.</li>
-    <li><span class="when">DESDE EL 25 ENE 2027</span><h3 style="margin-top:2px">Fase 3 · La posta a las pollerías</h3>Carta abierta, kit descargable, mapa de pollerías unidas e invitación a los gremios.</li>
-    <li><span class="when">MAR – 30 MAY 2027</span><h3 style="margin-top:2px">Fase 4 · La cosecha</h3>Entrega del fondo y rendición de cuentas auditada, viaje de los ganadores a la cosecha, muro de ladrillos con nombres en un local insignia y evento el 30 de mayo.</li>
-  </ol>
+<section id="etapas">
+  <h2>Etapas, paso a paso</h2>
+  <p class="lead">Cinco etapas, del 15 de diciembre de 2026 al 30 de mayo de 2027, Día Nacional de la Papa.</p>
+
+  <div class="phase p0">
+    <header><h3>Etapa 0 · Alistamiento</h3><span class="when">15 – 27 dic 2026</span></header>
+    <p class="goal">Objetivo: tener todo listo y aprobado para lanzar.</p>
+    <ol>
+      <li>Definir el monto del fondo semilla y el tope del "sol por pollo". <span class="who">Finanzas</span></li>
+      <li>Cerrar el acuerdo con el aliado técnico que ejecutará y auditará el fondo. <span class="who">Gerencia</span></li>
+      <li>Redactar las bases del concurso y tramitar la autorización del sorteo. <span class="who">Legal</span></li>
+      <li>Producir el manifiesto (video de 30 y 60 s), la primera publicación y las piezas de las consignas. <span class="who">Agencia</span></li>
+      <li>Diseñar el contador de ladrillos para historias y publicaciones. <span class="who">Diseño</span></li>
+      <li>Preparar el kit para pollerías y la carta abierta. <span class="who">Marketing</span></li>
+      <li>Capacitar a los community managers: criterios de comentario válido, respuestas tipo y moderación. <span class="who">Redes</span></li>
+    </ol>
+    <div class="out"><b>Entregable:</b> fondo, aliado, bases y piezas aprobados.</div>
+  </div>
+
+  <div class="phase p1">
+    <header><h3>Etapa 1 · El primer ladrillo</h3><span class="when">28 dic 2026 – 10 ene 2027</span></header>
+    <p class="goal">Objetivo: pasar del aviso de "cambiamos las papas" al gesto de agradecimiento.</p>
+    <ol>
+      <li>Publicar el manifiesto en Instagram y Facebook y fijarlo en el perfil. <span class="who">Redes</span></li>
+      <li>Anunciar el fondo con su monto y su aliado: Rokys pone el ladrillo número 1. <span class="who">Marketing</span></li>
+      <li>Activar el combo de campaña en locales, delivery y canal telefónico. <span class="who">Comercial</span></li>
+      <li>Rokys deja el primer comentario en su propia publicación, como ejemplo. <span class="who">Redes</span></li>
+      <li>Pautar el manifiesto en Meta, con foco en Lima y regiones paperas. <span class="who">Medios</span></li>
+      <li>Enviar nota de prensa sobre el fondo. <span class="who">PR</span></li>
+    </ol>
+    <div class="out"><b>Entregable:</b> manifiesto publicado, fondo anunciado, primeros 1,000 ladrillos.</div>
+  </div>
+
+  <div class="phase p2">
+    <header><h3>Etapa 2 · La cadena de comentarios</h3><span class="when">11 ene – 28 feb 2027</span></header>
+    <p class="goal">Objetivo: llenar la Casa de la Papa con comentarios de los seguidores.</p>
+    <ol>
+      <li>Cada lunes, publicar en Instagram y Facebook la consigna de la semana. <span class="who">Redes</span></li>
+      <li>Responder a diario los comentarios destacados y compartirlos en historias. <span class="who">Redes</span></li>
+      <li>Cada viernes, actualizar el contador de ladrillos. <span class="who">Diseño</span></li>
+      <li>Cada viernes, hacer el sorteo semanal en vivo entre los comentarios válidos. <span class="who">Redes y Legal</span></li>
+      <li>Publicar cada semana la historia de una familia productora apoyada. <span class="who">Aliado y agencia</span></li>
+      <li>Sumar creadores de contenido de cocina y de regiones paperas para que inviten a comentar. <span class="who">Medios</span></li>
+      <li>Al cierre de cada mes, elegir el comentario del mes. <span class="who">Jurado</span></li>
+    </ol>
+    <div class="out"><b>Entregable:</b> 25,000 ladrillos (comentarios válidos) al 28 de febrero.</div>
+  </div>
+
+  <div class="phase p3">
+    <header><h3>Etapa 3 · La posta a las pollerías</h3><span class="when">desde el 25 ene 2027</span></header>
+    <p class="goal">Objetivo: que la cadena salga de Rokys y se vuelva del rubro.</p>
+    <ol>
+      <li>Publicar la carta abierta «Querida competencia» en Instagram y Facebook. <span class="who">Redes</span></li>
+      <li>Enviar el kit a las cadenas grandes, a pollerías regionales y a la APA. <span class="who">Marketing</span></li>
+      <li>Invitar a los seguidores a nombrar en los comentarios a su pollería de barrio (opcional). <span class="who">Redes</span></li>
+      <li>Dar la bienvenida pública a cada pollería que se suma, con una historia y un comentario. <span class="who">Redes</span></li>
+      <li>Publicar cada dos semanas la lista de pollerías unidas. <span class="who">Diseño</span></li>
+    </ol>
+    <div class="out"><b>Entregable:</b> 300 pollerías unidas, con al menos 3 cadenas grandes.</div>
+  </div>
+
+  <div class="phase p4">
+    <header><h3>Etapa 4 · La cosecha</h3><span class="when">1 mar – 30 may 2027</span></header>
+    <p class="goal">Objetivo: demostrar que la ayuda llegó.</p>
+    <ol>
+      <li>Cerrar la recepción de comentarios y publicar el conteo final de ladrillos. <span class="who">Redes</span></li>
+      <li>Entregar el fondo junto con el aliado y registrarlo en video. <span class="who">Aliado</span></li>
+      <li>Llevar a los tres ganadores a la cosecha de papa en mayo. <span class="who">Marketing</span></li>
+      <li>Instalar el muro de ladrillos con los nombres de los participantes en un local insignia. <span class="who">Operaciones</span></li>
+      <li>El 30 de mayo, publicar la rendición de cuentas auditada y hacer el evento de cierre. <span class="who">Gerencia</span></li>
+    </ol>
+    <div class="out"><b>Entregable:</b> fondo entregado al 100% y rendición de cuentas pública.</div>
+  </div>
 </section>
 
-<section id="kpis">
-  <h2>KPIs, riesgos y aspectos legales</h2>
-  <p class="lead">La campaña se mide por los ladrillos sumados, las pollerías unidas y el dinero entregado a los productores. Las metas son propuestas para validar con el equipo.</p>
+<section id="metas">
+  <h2>Metas, riesgos y legal</h2>
   <table>
-    <tr><th>KPI</th><th>Meta propuesta</th></tr>
-    <tr><td>Publicaciones válidas con #LaPapaNosUne</td><td>25,000</td></tr>
-    <tr><td>Pollerías unidas (mapa)</td><td>300, con al menos 3 cadenas grandes</td></tr>
-    <tr><td>Fondo entregado a productores</td><td>Monto definido en la Fase 0, 100% auditado</td></tr>
-    <tr><td>Familias productoras beneficiadas</td><td>A definir con el aliado técnico</td></tr>
-    <tr><td>Sentimiento positivo hacia la marca</td><td>+15 puntos frente a la semana del comunicado sobre las papas</td></tr>
-    <tr><td>Ventas del combo de campaña</td><td>A definir con Comercial</td></tr>
+    <tr><th>Meta</th><th>Valor propuesto</th></tr>
+    <tr><td>Comentarios válidos (ladrillos)</td><td>25,000</td></tr>
+    <tr><td>Pollerías unidas</td><td>300, con al menos 3 cadenas grandes</td></tr>
+    <tr><td>Fondo entregado</td><td>100%, auditado</td></tr>
+    <tr><td>Sentimiento positivo</td><td>+15 puntos frente a la semana del aviso sobre las papas</td></tr>
   </table>
-  <h3>Riesgos y cómo los manejamos</h3>
   <ul>
-    <li><b>Parecer oportunista:</b> anunciar el fondo con su monto y su aliado desde el primer día, y publicar la rendición de cuentas.</li>
-    <li><b>Las papas siguen cambiando:</b> el mensaje lo asume ("pueden saber distinto"). No prometer que no cambiarán.</li>
-    <li><b>Ninguna pollería grande se suma:</b> la campaña funciona igual con las pollerías de barrio, y el mapa las hace visibles.</li>
-    <li><b>Tragedia por lluvias en el norte:</b> tener listo un tono de pausa y redirigir parte del fondo a ayuda de emergencia si el aliado lo recomienda.</li>
-    <li><b>Datos de El Niño desactualizados:</b> revisar cada comunicado del ENFEN (quincenal) antes de publicar piezas con cifras.</li>
-  </ul>
-  <h3>Aspectos legales a validar</h3>
-  <ul>
-    <li>Los sorteos comerciales en el Perú requieren autorización previa de la autoridad de promociones comerciales (ONAGI, Ministerio del Interior). Confirmar con el área legal.</li>
-    <li>Reglas de Meta: en Facebook no se puede exigir que la gente comparta en su muro ni que etiquete amigos para participar. Pasar la posta es opcional y no condiciona el premio.</li>
-    <li>Consentimiento para usar el contenido de los participantes y tratamiento de datos personales (Ley 29733).</li>
-    <li>Libro de reclamaciones y bases publicadas en la web.</li>
+    <li><b>Riesgo de parecer oportunista:</b> anunciar el monto y el aliado desde el primer día.</li>
+    <li><b>Tragedia por lluvias:</b> tener listo un tono de pausa y destinar parte del fondo a emergencia.</li>
+    <li><b>Legal:</b> los sorteos requieren autorización previa de promociones comerciales (ONAGI). En Facebook se puede pedir comentar, pero no exigir etiquetar amigos ni compartir; por eso mencionar a una pollería es opcional. El tratamiento de datos sigue la Ley 29733.</li>
   </ul>
 </section>
 
 <section id="fuentes">
   <h2>Fuentes</h2>
-  <p class="note">Los datos provienen de resultados de búsqueda web al 14 de diciembre de 2026. Desde este entorno no se pudieron abrir las páginas completas: verifica cifras y citas en el original antes de publicar piezas.</p>
+  <p class="note">Datos tomados de búsquedas web al 14 de diciembre de 2026. Verifícalos en la fuente antes de publicar.</p>
   <ul>
-    <li><a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-21-2026-2/">Comunicado Oficial ENFEN N° 21-2026</a> · <a href="https://enfen.imarpe.gob.pe/comunicados/">Comunicados del ENFEN</a></li>
-    <li><a href="https://www.infobae.com/peru/2026/12/01/el-enfen-mantiene-alerta-por-el-nino-costero-extraordinario-hasta-febrero-de-2027-y-preve-mas-lluvias/">Infobae: el ENFEN mantiene la alerta por El Niño Costero extraordinario hasta febrero de 2027</a></li>
+    <li><a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-21-2026-2/">Comunicado Oficial ENFEN N° 21-2026</a></li>
     <li><a href="https://elperuano.pe/noticia/294495-enfen-descarta-un-super-nino-pero-anticipa-que-fenomeno-se-extenderia-hasta-enero-2027">El Peruano: el ENFEN descarta un "Súper Niño"</a></li>
-    <li><a href="https://www.infobae.com/peru/2026/11/25/produccion-agricola-cayo-9-mientras-el-gobierno-descarta-problemas-de-abastecimiento/">Infobae: la producción agrícola cayó 9%</a></li>
-    <li><a href="http://www.argenpapa.com.ar/noticia/17739-peru-el-nino-eleva-el-riesgo-para-la-proxima-campana-de-papa-y-podria-afectar-produccion-y-precios">Argenpapa: El Niño eleva el riesgo para la próxima campaña de papa</a></li>
-    <li><a href="https://larepublica.pe/economia/2026/10/09/el-nino-golpeara-por-partida-doble-lluvia-extremas-en-la-costa-norte-y-deficit-hidrico-en-el-agro-sur-101898">La República: El Niño golpeará por partida doble</a></li>
-    <li><a href="https://gestion.pe/economia/agro-en-peru-temblaria-mas-alla-del-verano-2027-por-el-nino-esto-alerta-el-midagri-noticia/">Gestión: el agro "temblaría" más allá del verano 2027</a></li>
-    <li><a href="https://www.infobae.com/peru/2026/12/13/conocidas-pollerias-de-lima-anuncian-cambio-de-sabor-en-las-papas-fritas-por-impacto-del-fenomeno-el-nino/">Infobae: pollerías anuncian cambio de sabor en las papas fritas</a></li>
-    <li><a href="https://exitosanoticias.pe/actualidad/reconocidas-pollerias-anuncian-cambios-papas-fritas-escasez-produccion-nino-n190258">Exitosa: pollerías anuncian cambios en las papas fritas</a></li>
     <li><a href="https://elcomercio.pe/economia/peru/fenomeno-el-nino-afecta-pollerias-y-anuncian-alternativas-ante-incremento-en-costo-de-la-papa-ultima-pollito-con-papas-noticia/">El Comercio: El Niño afecta a las pollerías</a></li>
-    <li><a href="https://www.infobae.com/peru/2026/12/10/pollerias-apuestan-por-cambiar-papas-fritas-en-pollos-a-la-brasa-por-el-fen-la-alternativa-es-subir-precios/">Infobae: pollerías apuestan por cambiar las papas fritas</a></li>
-    <li><a href="https://www.gob.pe/institucion/midagri/noticias/769389-el-peru-es-el-primer-productor-de-papa-en-america-latina-y-el-sustento-de-mas-de-700-mil-familias">Midagri: el Perú es el primer productor de papa de América Latina</a></li>
-    <li><a href="https://andina.pe/agencia/noticia-dia-nacional-de-papa-tuberculo-es-sustento-711313-familias-19-regiones-846916.aspx">Andina: Día Nacional de la Papa, 711,313 familias</a></li>
-    <li><a href="https://andina.pe/agencia/noticia-dia-del-pollo-a-brasa-hay-cerca-13000-pollerias-todo-pais-994004.aspx">Andina: cerca de 13,000 pollerías en el país</a></li>
+    <li><a href="https://www.infobae.com/peru/2026/12/13/conocidas-pollerias-de-lima-anuncian-cambio-de-sabor-en-las-papas-fritas-por-impacto-del-fenomeno-el-nino/">Infobae: pollerías anuncian cambios en sus papas fritas</a></li>
+    <li><a href="https://www.gob.pe/institucion/midagri/noticias/769389-el-peru-es-el-primer-productor-de-papa-en-america-latina-y-el-sustento-de-mas-de-700-mil-familias">Midagri: la papa, sustento de más de 700 mil familias</a></li>
     <li><a href="https://www.agraria.pe/index.php/noticias/cerca-de-300-mil-toneladas-de-papa-se-destinan-cada-ano-a-la-40171">Agraria: 300 mil toneladas de papa al año para el pollo a la brasa</a></li>
-    <li><a href="https://infomercado.pe/peruanos-consumiran-mas-160-millones-de-platos-de-pollo-a-la-brasa-en-2025/">Infomercado: más de 160 millones de platos de pollo a la brasa en 2025</a></li>
-    <li><a href="https://andina.pe/agencia/noticia-como-impacto-nino-peru-los-eventos-19821983-19971998-y-2017-943812.aspx">Andina: El Niño de 1982-83, 1997-98 y 2017</a></li>
-    <li><a href="https://gestion.pe/economia/empresas/rokys-abre-local-en-la-molina-la-estrategia-de-la-marca-para-crecer-a-doble-digito-grupo-rokys-polleria-pollo-a-la-brasa-corner-rockys-noticia/">Gestión: estrategia de Rokys</a> · <a href="https://www.mercadonegro.pe/digital/durante-el-mes-patrio-rockys-proclamo-comamos-libres">Mercado Negro: "Comamos libres"</a> · <a href="https://larepublica.pe/nota-de-prensa/2023/09/25/el-dia-rokys-ofrecera-de-pollo-a-s1090-481075">La República: Día Rokys</a></li>
+    <li><a href="https://andina.pe/agencia/noticia-dia-del-pollo-a-brasa-hay-cerca-13000-pollerias-todo-pais-994004.aspx">Andina: cerca de 13,000 pollerías en el país</a></li>
   </ul>
 </section>
 
 </main>
-<footer><div class="wrap">#LaPapaNosUne · Plan de campaña Rokys · 14 de diciembre de 2026. Para guardarlo en PDF, usa Imprimir.</div></footer>
+<footer><div class="wrap">#LaPapaNosUne · Plan de campaña Rokys · Para guardarlo en PDF, usa Imprimir.</div></footer>
 </body>
 </html>
