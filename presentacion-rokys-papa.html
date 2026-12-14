@@ -90,7 +90,7 @@
   .letter .foot{color:#cbb9a6}
   .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .stg{background:#fff;border-radius:16px;border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column}
-  .stg .hd{color:#fff;padding:16px 16px 14px}
+  .stg .hd{color:#fff;padding:16px 16px 14px;min-height:98px}
   .stg .hd small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.9}
   .stg .hd b{display:block;font-size:22px;line-height:1.1;margin-top:4px}
   .stg ol{list-style:none;padding:14px 14px 10px;counter-reset:s;display:flex;flex-direction:column;gap:10px}
@@ -108,6 +108,25 @@
   #nav button{background:#3a2e27;color:#fff;border:0;border-radius:8px;width:36px;height:32px;font-size:16px;cursor:pointer}
   #nav button:hover{background:var(--brasa)}
   #progress{position:fixed;left:0;top:0;height:4px;background:var(--dorado);z-index:5;transition:width .25s}
+  .chainwrap{margin-top:46px;margin-bottom:30px}
+  .chain{display:flex;align-items:center}
+  .chain .lk{width:96px;height:96px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:40px;box-shadow:0 0 0 6px var(--crema),0 0 0 9px currentColor}
+  .chain .lk .ic{width:44px;height:44px;color:#fff}
+  .chain .lk.big{width:130px;height:130px;font-size:56px;box-shadow:0 0 0 6px var(--crema),0 0 0 10px var(--tierra)}
+  .chain i{flex:1;height:8px;background:var(--tierra);border-radius:4px;min-width:20px}
+  .chain i.dots{background:repeating-linear-gradient(90deg,var(--tierra) 0 10px,transparent 10px 20px);max-width:90px}
+  .chainlbl{display:grid;grid-template-columns:210px 540px 1fr;margin-top:30px}
+  .chainlbl>div{padding-right:24px}
+  .chainlbl b{display:block;font-size:26px}
+  .chainlbl span{font-size:18px;color:var(--gris)}
+  .odaslide{background:var(--tierra);color:#fff;justify-content:center}
+  .odaslide .kicker{color:var(--dorado)}
+  .odatext{font-size:40px;line-height:1.35;font-weight:700;border-left:8px solid var(--dorado);padding-left:34px;margin:14px 0 34px}
+  .odatext em{color:var(--dorado);font-style:normal}
+  .odacta{font-size:24px;color:#e9dccb}
+  .odacta b{color:#fff}
+  .odaslide .foot{color:#cbb9a6}
+  .lk-meta{font-size:12px;color:#9a9188;margin-top:2px}
   @media print{
     @page{size:1280px 720px;margin:0}
     html,body{background:#fff}
@@ -136,6 +155,7 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C1.9 7.2 4.1 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.1 0 5.3 2.7 4.2 6.2C19.5 15.4 12 20 12 20z"/></symbol>
 </svg>
 
 <div id="progress"></div>
@@ -144,7 +164,7 @@
 <section class="slide cover">
   <div class="kicker">Propuesta de campaña · Rokys</div>
   <h1>#LaPapaNosUne</h1>
-  <p>Una cadena de amor por la papa peruana. Rokys pone el primer ladrillo.</p>
+  <p>Una cadena de amor por la papa peruana. Rokys escribe el primer mensaje.</p>
   <div class="wall" style="position:absolute;right:80px;bottom:70px" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span class="on"></span><span></span><span></span>
@@ -156,19 +176,19 @@
 
 <section class="slide">
   <div class="kicker">El contexto</div>
-  <h2>El Niño golpea a la papa y a las pollerías.</h2>
+  <h2>El Niño cambió las papas. El cariño por ellas, no.</h2>
   <div class="nums">
     <div class="num"><svg class="ic"><use href="#i-cloud"/></svg><b>Feb<small> 2027</small></b><span>El Niño extraordinario sigue al menos hasta esa fecha</span></div>
     <div class="num"><svg class="ic"><use href="#i-up"/></svg><b>+91<small>%</small></b><span>subió la papa en un mes en Lima</span></div>
-    <div class="num"><svg class="ic"><use href="#i-people"/></svg><b>711<small> mil</small></b><span>familias viven de la papa</span></div>
-    <div class="num"><svg class="ic"><use href="#i-store"/></svg><b>300<small> mil t</small></b><span>de papa al año usan las pollerías</span></div>
+    <div class="num"><svg class="ic"><use href="#i-seed"/></svg><b>3,000<small>+</small></b><span>variedades: el Perú es la cuna de la papa</span></div>
+    <div class="num"><svg class="ic"><use href="#i-store"/></svg><b>13<small> mil+</small></b><span>pollerías sirven papa cada día</span></div>
   </div>
-  <div class="foot"><span>Fuentes: ENFEN, Midagri, El Comercio, Agraria (dic. 2026).</span><span>2</span></div>
+  <div class="foot"><span>Fuentes: ENFEN, Midagri, El Comercio, Andina (dic. 2026).</span><span>2</span></div>
 </section>
 
 <section class="slide">
   <div class="kicker">El insight</div>
-  <h2>Todos se disculpan. Nadie agradece.</h2>
+  <h2>Todos se disculpan. Nadie le da las gracias a la papa.</h2>
   <div class="vs">
     <div>
       <div class="colhead">Hoy, en el rubro</div>
@@ -179,7 +199,7 @@
     <div class="arrow">→</div>
     <div>
       <div class="colhead" style="color:var(--brasa)">Nuestra oportunidad</div>
-      <div class="bubble r"><small>Rokys</small>"Gracias a quien siembra la papa. Hoy ponemos el primer ladrillo."</div>
+      <div class="bubble r"><small>Rokys</small>"Papa peruana: aunque te notemos distinta, te queremos igual. Gracias."</div>
     </div>
   </div>
   <div class="foot"><span>Avisos de las marcas en diciembre de 2026, parafraseados.</span><span>3</span></div>
@@ -187,113 +207,114 @@
 
 <section class="slide">
   <div class="kicker">La idea</div>
-  <h2>Construimos juntos la Casa de la Papa.</h2>
-  <div class="house">
-    <div class="pyr" aria-hidden="true">
-      <div class="roof"></div>
-      <div class="row"><div class="bk" style="background:var(--naranja)"></div><div class="bk" style="background:var(--naranja)"></div><div class="bk" style="background:var(--naranja)"></div><div class="bk" style="background:var(--naranja)"></div><div class="bk" style="background:var(--naranja)"></div></div>
-      <div class="row"><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div></div>
-      <div class="row"><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--brasa);box-shadow:0 0 0 4px var(--tierra)"></div><div class="bk" style="background:var(--dorado)"></div><div class="bk" style="background:var(--dorado)"></div></div>
+  <h2>Una cadena de amor en una sola publicación.</h2>
+  <div class="chainwrap">
+    <div class="chain" aria-hidden="true">
+      <div class="lk big" style="background:var(--brasa)">R</div><i></i>
+      <div class="lk" style="background:var(--dorado)"><svg class="ic"><use href="#i-chat"/></svg></div><i></i>
+      <div class="lk" style="background:var(--dorado)"><svg class="ic"><use href="#i-chat"/></svg></div><i></i>
+      <div class="lk" style="background:var(--dorado)"><svg class="ic"><use href="#i-chat"/></svg></div><i></i>
+      <div class="lk" style="background:var(--naranja)"><svg class="ic"><use href="#i-store"/></svg></div><i></i>
+      <div class="lk" style="background:var(--naranja)"><svg class="ic"><use href="#i-store"/></svg></div><i class="dots"></i>
     </div>
-    <div class="legend">
-      <div class="leg"><div class="sw" style="background:var(--brasa);box-shadow:0 0 0 3px var(--tierra)"></div><div><b>Rokys</b><span>pone el primer ladrillo: un fondo para el agricultor</span></div></div>
-      <div class="leg"><div class="sw" style="background:var(--dorado)"></div><div><b>Seguidores</b><span>cada comentario suma un ladrillo</span></div></div>
-      <div class="leg"><div class="sw" style="background:var(--naranja)"></div><div><b>Pollerías</b><span>cada una que se une suma una fila</span></div></div>
+    <div class="chainlbl">
+      <div><b style="color:var(--brasa)">Rokys</b><span>escribe la oda: el primer eslabón</span></div>
+      <div><b style="color:#b07a22">Seguidores</b><span>la continúan en los comentarios</span></div>
+      <div><b style="color:var(--naranja)">Pollerías</b><span>se suman con el mismo hashtag</span></div>
     </div>
   </div>
-  <div class="foot"><span>#LaPapaNosUne</span><span>4</span></div>
+  <div class="strip"><svg class="ic" style="width:34px;height:34px;color:var(--brasa)"><use href="#i-heart"/></svg><span>Solo un homenaje: <b>sin donaciones, fondos ni voluntariado</b>.</span></div>
+  <div class="foot"><span>#LaPapaNosUne · Instagram y Facebook</span><span>4</span></div>
 </section>
 
-<section class="slide">
-  <div class="kicker">El primer ladrillo de Rokys</div>
-  <h2>Tres aportes concretos para el agricultor.</h2>
-  <div class="cards c3">
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-seed"/></svg></div><b>Fondo semilla</b><span>Semilla y riego para la sierra sur</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-coin"/></svg></div><b>S/ 1 por pollo</b><span>Por cada pollo del combo de campaña</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-basket"/></svg></div><b>Compra directa</b><span>Papa de 2027 a pequeños productores</span></div>
+<section class="slide odaslide">
+  <div class="kicker">El primer mensaje · borrador</div>
+  <div class="odatext">
+    Querida papa peruana:<br>
+    estuviste en la mesa de la abuela, en la lonchera del colegio y junto a cada pollo a la brasa del domingo.
+    Este verano quizá te notemos distinta. <em>Te queremos igual.</em>
   </div>
-  <div class="strip"><svg class="ic" style="width:34px;height:34px;color:var(--brasa)"><use href="#i-shield"/></svg><span>Lo ejecuta y audita un aliado: <b>CIP, Agro Rural u ONG regional</b>.</span></div>
-  <div class="foot"><span>Montos por definir con Finanzas.</span><span>5</span></div>
+  <div class="odacta">Continúa la cadena: <b>"Papa peruana, gracias por…"</b> #LaPapaNosUne</div>
+  <div class="foot"><span>Video de 30 a 45 s y carrusel. Texto completo en el plan.</span><span>5</span></div>
 </section>
 
 <section class="slide">
   <div class="kicker">Participación</div>
-  <h2>Un comentario = un ladrillo.</h2>
+  <h2>Un comentario = un eslabón.</h2>
   <div class="part">
     <div class="phone">
-      <div class="ph-top"><div class="ph-av center">R</div>rokys · Publicación de la semana</div>
-      <div class="ph-img"><b>#LaPapaNosUne</b><span>Comenta y pon tu ladrillo</span></div>
+      <div class="ph-top"><div class="ph-av center">R</div>rokys · La oda a la papa</div>
+      <div class="ph-img"><b>#LaPapaNosUne</b><span>Papa peruana, gracias por…</span></div>
       <div class="ph-cm">
-        <div class="ph-c"><div class="a center" style="background:var(--dorado)">M</div><div><b>maria.q</b> Gracias a quien siembra en Huancavelica. <span class="tag">#LaPapaNosUne</span></div></div>
-        <div class="ph-c"><div class="a center" style="background:var(--naranja)">J</div><div><b>jose_r</b> Papa a la huancaína de mi abuela. Me sumo. <span class="tag">#LaPapaNosUne</span></div></div>
-        <div class="ph-c"><div class="a center" style="background:var(--brasa)">R</div><div><b>rokys</b> ¡Ladrillo n.º 1,204! Gracias, José.</div></div>
+        <div class="ph-c"><div class="a center" style="background:var(--brasa)">R</div><div><b>rokys</b> …estar en cada domingo en familia. ¿Quién sigue?<div class="lk-meta">Primer eslabón · fijado</div></div></div>
+        <div class="ph-c"><div class="a center" style="background:var(--dorado)">M</div><div><b>maria.q</b> …las papas que mi mamá pelaba antes del colegio.<div class="lk-meta">♥ 842 · 37 respuestas</div></div></div>
+        <div class="ph-c"><div class="a center" style="background:var(--naranja)">J</div><div><b>jose_r</b> …la huancaína de mi abuela, que sigue en cada bocado.<div class="lk-meta">♥ 1,203 · 58 respuestas</div></div></div>
       </div>
       <div class="ph-new">Agrega un comentario…</div>
     </div>
     <div class="flow">
       <div class="nets"><span class="net">Instagram</span><span class="net">Facebook</span></div>
-      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-chat"/></svg></div><div><b>Comenta</b><span>en la publicación de la semana, con #LaPapaNosUne</span></div></div>
-      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-brick"/></svg></div><div><b>Suma un ladrillo</b><span>Rokys lo convierte en 1 kg de semilla</span></div></div>
-      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-gift"/></svg></div><div><b>Participa en el sorteo</b><span>todos los viernes, en vivo</span></div></div>
+      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-heart"/></svg></div><div><b>Lee la oda</b><span>en la publicación de Rokys</span></div></div>
+      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-chat"/></svg></div><div><b>Comenta</b><span>"Papa peruana, gracias por…" + #LaPapaNosUne</span></div></div>
+      <div class="fs"><div class="n center"><svg class="ic" style="width:32px;height:32px"><use href="#i-gift"/></svg></div><div><b>Gana</b><span>por emoción o por interacciones</span></div></div>
     </div>
   </div>
-  <div class="foot"><span>Ejemplo ilustrativo. Mencionar a una pollería es opcional (reglas de Meta).</span><span>6</span></div>
+  <div class="foot"><span>Ejemplo ilustrativo. Compartir es una sugerencia, no un requisito (reglas de Meta).</span><span>6</span></div>
 </section>
 
 <section class="slide">
   <div class="kicker">Premios</div>
-  <h2>Premiamos a quien comenta.</h2>
-  <div class="cards c4">
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-gift"/></svg></div><b>Combos familiares</b><span>20 por semana, por sorteo</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-chicken"/></svg></div><b>Pollo por un año</b><span>El comentario del mes</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-mountain"/></svg></div><b>Viaje a la cosecha</b><span>Los 3 mejores comentarios</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-wall"/></svg></div><b>Tu nombre en el muro</b><span>Todos los participantes</span></div>
+  <h2>Premiamos al más emotivo y al más querido.</h2>
+  <div class="cards c3">
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-heart"/></svg></div><b>El más emotivo</b><span>Lo elige un jurado. 1.º: pollo familiar cada mes por un año</span></div>
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-up"/></svg></div><b>El más querido</b><span>Más me gusta y respuestas. Top 3: combos familiares</span></div>
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-wall"/></svg></div><b>La oda de todos</b><span>Los mejores mensajes, en el video final y en los locales</span></div>
   </div>
-  <div class="foot"><span>Sorteos sujetos a autorización previa (ONAGI).</span><span>7</span></div>
+  <div class="strip"><svg class="ic" style="width:34px;height:34px;color:var(--brasa)"><use href="#i-chat"/></svg><span>Todo pasa en la misma publicación: <b>cierre el 17 de enero</b>, ganadores anunciados del 18 al 24 de enero.</span></div>
+  <div class="foot"><span>Se descartan cuentas falsas e interacciones compradas. Validar con Legal si requiere autorización.</span><span>7</span></div>
 </section>
 
 <section class="slide letter">
-  <div class="kicker">La posta a todas las pollerías</div>
-  <blockquote>"Querida competencia: este verano no competimos por la papa, <em>la cuidamos</em>."</blockquote>
+  <div class="kicker">La invitación a las pollerías</div>
+  <blockquote>"Pollerías del Perú, ¿se suman a la cadena? <em>#LaPapaNosUne</em>"</blockquote>
   <div class="cards c3">
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-mail"/></svg></div><b>Carta abierta</b><span>En Instagram y Facebook</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-shield"/></svg></div><b>Kit sin la marca Rokys</b><span>Sello y plantillas gratuitas</span></div>
-    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-pin"/></svg></div><b>Fondo común</b><span>Lo administra el aliado</span></div>
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-mail"/></svg></div><b>Mensaje directo</b><span>Les avisamos antes de mencionarlas</span></div>
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-pin"/></svg></div><b>Comentario fijado</b><span>La invitación, dentro de la misma publicación</span></div>
+    <div class="card"><div class="ib center"><svg class="ic"><use href="#i-shield"/></svg></div><b>Plantilla sin marca</b><span>Para que publiquen su propia oda</span></div>
   </div>
-  <div class="foot"><span>Desde el 25 de enero de 2027.</span><span>8</span></div>
+  <div class="foot"><span>Desde el 4 de enero de 2027.</span><span>8</span></div>
 </section>
 
 <section class="slide" style="padding-top:48px">
   <div class="kicker">Etapas</div>
   <h2 style="margin-bottom:22px">Cinco etapas, paso a paso.</h2>
   <div class="stages">
-    <div class="stg"><div class="hd" style="background:var(--gris)"><small>15 – 27 DIC</small><b>0 · Alistar</b></div>
-      <ol><li>Monto del fondo</li><li>Firmar con el aliado</li><li>Bases y permiso del sorteo</li><li>Producir manifiesto y piezas</li><li>Capacitar a los CM</li></ol>
+    <div class="stg"><div class="hd" style="background:var(--gris)"><small>15 – 27 DIC</small><b>0 · Preparar</b></div>
+      <ol><li>Aprobar la oda</li><li>Video y carrusel</li><li>Bases del concurso</li><li>Jurado y conteo</li><li>Lista de pollerías</li></ol>
       <div class="goal">Todo aprobado</div></div>
-    <div class="stg"><div class="hd" style="background:var(--brasa-osc)"><small>28 DIC – 10 ENE</small><b>1 · Primer ladrillo</b></div>
-      <ol><li>Publicar manifiesto</li><li>Anunciar el fondo</li><li>Combo en locales y delivery</li><li>Pauta en Meta</li><li>Nota de prensa</li></ol>
-      <div class="goal">1,000 ladrillos</div></div>
-    <div class="stg"><div class="hd" style="background:var(--brasa)"><small>11 ENE – 28 FEB</small><b>2 · La cadena</b></div>
-      <ol><li>Consigna cada lunes</li><li>Responder comentarios</li><li>Contador cada viernes</li><li>Sorteo en vivo</li><li>Historias de agricultores</li></ol>
-      <div class="goal">25,000 ladrillos</div></div>
-    <div class="stg"><div class="hd" style="background:var(--naranja)"><small>DESDE EL 25 ENE</small><b>3 · La posta</b></div>
-      <ol><li>Carta abierta</li><li>Enviar el kit</li><li>Invitar a la APA</li><li>Bienvenida a cada pollería</li><li>Lista de pollerías unidas</li></ol>
-      <div class="goal">300 pollerías</div></div>
-    <div class="stg"><div class="hd" style="background:var(--ocre)"><small>MAR – 30 MAY</small><b>4 · La cosecha</b></div>
-      <ol><li>Conteo final</li><li>Entregar el fondo</li><li>Viaje de ganadores</li><li>Muro con nombres</li><li>Rendición de cuentas</li></ol>
-      <div class="goal">100% entregado</div></div>
+    <div class="stg"><div class="hd" style="background:var(--brasa-osc)"><small>28 DIC</small><b>1 · Primer mensaje</b></div>
+      <ol><li>Publicar en IG y FB</li><li>Fijar la publicación</li><li>Primer eslabón de Rokys</li><li>Bases en el perfil</li><li>Activar pauta</li></ol>
+      <div class="goal">500 comentarios en 24 h</div></div>
+    <div class="stg"><div class="hd" style="background:var(--brasa)"><small>28 DIC – 17 ENE</small><b>2 · La cadena crece</b></div>
+      <ol><li>Responder a diario</li><li>Destacados en historias</li><li>Recordatorio cada lunes</li><li>Creadores de contenido</li><li>Moderar</li></ol>
+      <div class="goal">10,000 comentarios</div></div>
+    <div class="stg"><div class="hd" style="background:var(--naranja)"><small>DESDE EL 4 ENE</small><b>3 · Las pollerías</b></div>
+      <ol><li>Mensaje directo</li><li>Fijar la invitación</li><li>Mencionar a las que aceptan</li><li>Dar la bienvenida</li></ol>
+      <div class="goal">50 pollerías</div></div>
+    <div class="stg"><div class="hd" style="background:var(--ocre)"><small>18 – 24 ENE</small><b>4 · Premiación</b></div>
+      <ol><li>Cierre y conteo</li><li>Elige el jurado</li><li>Anunciar ganadores</li><li>Entregar premios</li><li>Video «La oda de todos»</li></ol>
+      <div class="goal">Ganadores anunciados</div></div>
   </div>
-  <div class="ninoband"><div>Pico de El Niño: enero a marzo</div></div>
-  <div class="foot"><span>Cierre el 30 de mayo, Día Nacional de la Papa. Detalle de cada paso en el plan.</span><span>9</span></div>
+  <div class="foot"><span>Opción: repetir la cadena el 30 de mayo, Día Nacional de la Papa. Detalle de cada paso en el plan.</span><span>9</span></div>
 </section>
 
 <section class="slide">
   <div class="kicker">Metas</div>
   <h2>Así medimos el éxito.</h2>
   <div class="nums">
-    <div class="num"><svg class="ic"><use href="#i-chat"/></svg><b>25<small> mil</small></b><span>comentarios válidos (ladrillos)</span></div>
-    <div class="num"><svg class="ic"><use href="#i-store"/></svg><b>300</b><span>pollerías unidas</span></div>
-    <div class="num"><svg class="ic"><use href="#i-shield"/></svg><b>100<small>%</small></b><span>del fondo entregado y auditado</span></div>
+    <div class="num"><svg class="ic"><use href="#i-chat"/></svg><b>10<small> mil</small></b><span>comentarios en la publicación</span></div>
+    <div class="num"><svg class="ic"><use href="#i-heart"/></svg><b>100<small> mil</small></b><span>interacciones totales</span></div>
+    <div class="num"><svg class="ic"><use href="#i-store"/></svg><b>50</b><span>pollerías con #LaPapaNosUne</span></div>
     <div class="num"><svg class="ic"><use href="#i-up"/></svg><b>+15<small> pts</small></b><span>de sentimiento positivo hacia la marca</span></div>
   </div>
   <div class="foot"><span>Metas propuestas, por validar.</span><span>10</span></div>
@@ -303,9 +324,9 @@
   <div class="kicker">Para aprobar esta semana</div>
   <h1 style="font-size:60px">Cuatro decisiones para lanzar el 28 de diciembre</h1>
   <div class="checks">
-    <div class="chk"><div class="box"></div><div><b>Monto del fondo</b><span>Fondo semilla y tope del sol por pollo</span></div></div>
-    <div class="chk"><div class="box"></div><div><b>Aliado técnico</b><span>CIP, Agro Rural u ONG regional</span></div></div>
-    <div class="chk"><div class="box"></div><div><b>Permiso del sorteo</b><span>Bases y autorización</span></div></div>
+    <div class="chk"><div class="box"></div><div><b>Texto de la oda</b><span>El primer mensaje de Rokys</span></div></div>
+    <div class="chk"><div class="box"></div><div><b>Premios y bases</b><span>Jurado, conteo y cierre</span></div></div>
+    <div class="chk"><div class="box"></div><div><b>Pollerías a invitar</b><span>Lista y mensaje directo</span></div></div>
     <div class="chk"><div class="box"></div><div><b>Hashtag final</b><span>#LaPapaNosUne u otra opción</span></div></div>
   </div>
 </section>
